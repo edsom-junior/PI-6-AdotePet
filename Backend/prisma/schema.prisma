@@ -52,8 +52,8 @@ model Favorite {
   userId String
   petId  String
 
-  user User @relation(fields: [userId], references: [id])
-  pet  Pet  @relation(fields: [petId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pet  Pet  @relation(fields: [petId], references: [id], onDelete: Cascade)
 
   @@unique([userId, petId])
 }
@@ -65,8 +65,8 @@ model AdoptionRequest {
   createdAt DateTime       @default(now())
 
   userId String
-  user   User   @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   petId String
-  pet   Pet    @relation(fields: [petId], references: [id])
+  pet  Pet  @relation(fields: [petId], references: [id], onDelete: Cascade)
 }
